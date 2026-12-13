@@ -10,7 +10,7 @@ import tempfile
 root = Path(__file__).resolve().parents[1]
 src = root / "GradientDynamics"
 bundle = root / "commitments" / "v0.1.0"
-ids = [f"S{i:02}" for i in range(1, 25)]
+ids = [f"S{i:02}" for i in range(1, 31)]
 
 
 def check(condition, message):
@@ -37,7 +37,7 @@ def catalogue():
     seen = set()
     with (bundle / "MANIFEST.tsv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
-    check(len(rows) == 16 and len({r["snapshot"] for r in rows}) == 16, "Snapshot count")
+    check(len(rows) == 20 and len({r["snapshot"] for r in rows}) == 20, "Snapshot count")
     for row in rows:
         check(re.fullmatch("[0-9a-f]{64}", row["sha256"]), "Invalid SHA-256")
         seen.update(row["statements"].split(","))
@@ -46,7 +46,7 @@ def catalogue():
         for ref in re.findall(r"\]\(([^)]+)\)", md.read_text(encoding="utf-8")):
             if "://" not in ref:
                 check((md.parent / ref.split("#")[0]).exists(), f"Broken link in {md.name}: {ref}")
-    print("Catalogue: 24 statements, 24 intentional placeholders, 16 snapshot records.")
+    print("Catalogue: 30 statements, 30 intentional placeholders, 20 snapshot records.")
 
 
 def inspect_lean():
@@ -68,7 +68,7 @@ def inspect_lean():
             axioms = {a.strip() for a in axioms}
             check(("sorryAx" in axioms) == (suffix == "statement"), f"Placeholder mismatch: {key}")
             check(axioms <= {"propext", "Classical.choice", "Quot.sound", "sorryAx"}, f"{key}: {axioms}")
-    print("Lean: all 24 proposition definitions exclude sorryAx. All 24 theorem stubs use it.")
+    print("Lean: all 30 proposition definitions exclude sorryAx. All 30 theorem stubs use it.")
 
 
 if __name__ == "__main__":

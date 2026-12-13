@@ -10,7 +10,7 @@ Fix an o-minimal expansion of the ordered real field and allow real parameters. 
 
 | ID | Proposed statement | Relation |
 | --- | --- | --- |
-| [S01](GradientDynamics/S01.lean) | Every negative Euclidean gradient solution for a definable $C^1$ potential on an open definable set has finitely many hit components for every definable test. | Basic claim |
+| [S01](GradientDynamics/S01.lean) | Every negative Euclidean gradient solution for a definable $C^1$ potential on an open definable set has finitely many hit components for every definable test. | Basic statement |
 | [S02](GradientDynamics/S02.lean) | For jointly definable families of domains, potentials and tests, one bound works for all parameters, initial points and solutions. Only the spatial fibers of the potentials must be $C^1$. | Uniform strengthening of S01 |
 | [S03](GradientDynamics/S03.lean) | On a definable set covered by finitely many embedded definable $C^1$ patches, suppose a continuous definable potential is $C^1$ on each patch. A locally absolutely continuous path is non-oscillating if its velocity almost everywhere equals the negative tangential gradient of the potential on a patch containing the current point. | Tangential gradients |
 | [S04](GradientDynamics/S04.lean) | For a definable locally Lipschitz potential on an open definable set, every locally absolutely continuous solution of the negative Clarke subgradient inclusion is non-oscillating. | Nonsmooth case |
@@ -23,7 +23,7 @@ S02 fixes the two families before choosing the bound. It concerns one time varia
 
 ## Directions
 
-**Background for S09.** Thang Do, Arnulf Jentzen, and Benno Kuckuck (DJK), [*On the gradient conjecture at infinity: Finite spherical length for gradient trajectories of definable potentials*](https://arxiv.org/abs/2610.29211), Theorem 1.1, treat definable $C^1$ potentials. S09 proposes an extension to the locally Lipschitz setting with the negative Clarke inclusion. The finite-length claim is distinct from the non-oscillation question in S04.
+**Background for S09.** Thang Do, Arnulf Jentzen, and Benno Kuckuck (DJK), [*On the gradient conjecture at infinity: Finite spherical length for gradient trajectories of definable potentials*](https://arxiv.org/abs/2610.29211), Theorem 1.1, treat definable $C^1$ potentials. S09 proposes an extension to the locally Lipschitz setting with the negative Clarke inclusion. The finite-length question is distinct from the non-oscillation question in S04.
 
 For a fixed norm $N$, the descent velocity minimizes the linearized potential plus half the squared norm. Directions are measured in Euclidean coordinates. See [directions, length and forcing](GradientDynamics/Directions.lean).
 
@@ -40,7 +40,7 @@ In S13 the expansion contains exp, the potential is definable and $C^1$, and the
 
 ## Counterexamples
 
-These are existence claims under changed hypotheses. [Shared predicates](GradientDynamics/Counterexamples.lean) specify forward solutions, transverse crossings, Hessians and regularity. In particular, proximity of norm **values** to Euclidean values does not impose curvature control.
+These examples change specific hypotheses. [Shared predicates](GradientDynamics/Counterexamples.lean) specify forward solutions, transverse crossings, Hessians and regularity. In particular, proximity of norm **values** to Euclidean values does not impose curvature control.
 
 | ID | Proposed example | Feature varied |
 | --- | --- | --- |
@@ -61,3 +61,26 @@ For a three-dimensional polynomial potential of total degree at most $k$, fix an
 | [S22](GradientDynamics/S22.lean) | For $k≥2$, every isolated contact has order at most $(k-1)(2k-3)+2$. | Local multiplicity |
 | [S23](GradientDynamics/S23.lean) | For degree at most two, there are at most three isolated plane hits, and three simple crossings are attainable. | Sharp global bound |
 | [S24](GradientDynamics/S24.lean) | One cubic example has at least eight simple crossings of one plane. A quartic example has at least seventeen. | Lower bounds only |
+
+## Metrics and discontinuities
+
+These proposed results use the original time variable. A positive definite metric changes the direction of motion, while a positive scalar multiplier alone changes the speed. See [metric equations](GradientDynamics/Metrics.lean) and [Filippov regularization](GradientDynamics/Filippov.lean).
+
+| ID | Proposed statement | Key restriction |
+| --- | --- | --- |
+| [S25](GradientDynamics/S25.lean) | On a bounded open definable domain, a definable Lipschitz metric with uniform upper and lower bounds preserves non-oscillation for a definable $C^1$ potential. A continuous positive definable speed multiplier may depend on time and position. | Compare S19, where Lipschitz regularity fails. |
+| [S26](GradientDynamics/S26.lean) | A uniformly elliptic Hessian metric from a definable $C^2$ potential on a convex open domain preserves non-oscillation, even on unbounded domains. | S20 drops global definability of the metric. In S21 the Hessians share a null direction at the origin. |
+| [S27](GradientDynamics/S27.lean) | Allow a finite single-valued potential to be discontinuous between the patches of S03. Non-oscillation is equivalent to having only finitely many interior times of strict upward separation as defined below. | The path follows a negative tangential gradient almost everywhere. |
+| [S28](GradientDynamics/S28.lean) | For continuous definable potentials with locally essentially bounded gradient, every Filippov solution of the negative gradient field is non-oscillating. | The field can be discontinuous. |
+| [S29](GradientDynamics/S29.lean) | A lower semicontinuous semialgebraic potential in the plane can have a unique minimum and an oscillating Filippov trajectory of finite length converging to it. | The potential itself is discontinuous. |
+| [S30](GradientDynamics/S30.lean) | For a definable $C^1$ immersion $Q$ on an open domain, the induced metric and a jointly definable $C^1$ potential depending on time and position yield non-oscillation. | $DQ$ is injective at every point. The map $Q$ may have self-intersections. |
+
+**S27 in detail.** Write $e(t)=F(x(t))$. The exceptional times are those at which
+
+$$
+\operatorname*{ess\,limsup}_{s\downarrow t} e(s)
+>
+\operatorname*{ess\,liminf}_{s\uparrow t} e(s).
+$$
+
+The right side of time is used for the upper limit and the left side for the lower limit. Values on null sets do not affect the test. A nonincreasing energy has no such exceptions. S27 concerns tangential velocities. A Filippov velocity uses the closed convex hull of nearby field values outside arbitrary null sets, which defines a different solution concept.

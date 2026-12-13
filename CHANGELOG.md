@@ -4,7 +4,7 @@ Each version preserves its own statement files and commitments. Statement identi
 
 ## v0.1.0 · 2026-12-13
 
-First public catalogue of [24 statements](STATEMENTS.md), including extensions, corollaries and counterexamples. The Lean files contain one deliberate proof placeholder per statement. The release includes a [digest manifest](commitments/v0.1.0/MANIFEST.tsv) for 16 private manuscript snapshots.
+First public catalogue of [30 statements](STATEMENTS.md), including extensions, corollaries and counterexamples. The Lean files contain one deliberate proof placeholder per statement. The release includes a [digest manifest](commitments/v0.1.0/MANIFEST.tsv) for 20 private manuscript snapshots.
 
 ### Scope of the first edition
 
@@ -12,3 +12,4 @@ First public catalogue of [24 statements](STATEMENTS.md), including extensions, 
 - S06–S08 are included for their particular settings. They do not count as three additional general results.
 - S22 concerns multiplicity at one contact. S23 gives an optimal count, while S24 gives lower bounds.
 - No public manuscript, proof code or certification of any proposed theorem is included.
+- S25–S30 cover variable metrics, discontinuous potentials, Filippov solutions and time-dependent potentials.
