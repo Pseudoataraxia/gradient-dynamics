@@ -23,6 +23,8 @@ S02 fixes the two families before choosing the bound. It concerns one time varia
 
 ## Directions
 
+**Background for S09.** Thang Do, Arnulf Jentzen, and Benno Kuckuck (DJK), [*On the gradient conjecture at infinity: Finite spherical length for gradient trajectories of definable potentials*](https://arxiv.org/abs/2610.29211), Theorem 1.1, treat definable $C^1$ potentials. S09 proposes an extension to the locally Lipschitz setting with the negative Clarke inclusion. The finite-length claim is distinct from the non-oscillation question in S04.
+
 For a fixed norm $N$, the descent velocity minimizes the linearized potential plus half the squared norm. Directions are measured in Euclidean coordinates. See [directions, length and forcing](GradientDynamics/Directions.lean).
 
 | ID | Proposed statement | Relation |

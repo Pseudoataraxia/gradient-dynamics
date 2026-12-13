@@ -37,7 +37,13 @@ $$
 | [15–21 · Counterexamples](STATEMENTS.md#counterexamples) | Can both position and velocity directions settle while a trajectory crosses one plane infinitely often? |
 | [22–24 · Plane contacts](STATEMENTS.md#plane-contacts) | How do local order of contact and the total number of intersections differ? |
 
-For a direct comparison, read [S10](GradientDynamics/S10.lean) with [S11](GradientDynamics/S11.lean) on the regularity of the norm, or [S12](GradientDynamics/S12.lean) with [S17](GradientDynamics/S17.lean) on directional limits and repeated crossings. The spherical-length questions build on the work of [Do, Jentzen, and Kuckuck](https://arxiv.org/abs/2610.29211).
+For a direct comparison, read [S10](GradientDynamics/S10.lean) with [S11](GradientDynamics/S11.lean) on the regularity of the norm, or [S12](GradientDynamics/S12.lean) with [S17](GradientDynamics/S17.lean) on directional limits and repeated crossings.
+
+### Relation to Do, Jentzen, and Kuckuck (DJK)
+
+Thang Do, Arnulf Jentzen, and Benno Kuckuck prove finite spherical length for Euclidean gradient trajectories of definable $C^1$ potentials in [*On the gradient conjecture at infinity: Finite spherical length for gradient trajectories of definable potentials*](https://arxiv.org/abs/2610.29211). Their paper also treats ambient metrics under additional hypotheses.
+
+[S09](GradientDynamics/S09.lean) proposes a finite spherical length result for locally Lipschitz definable potentials and Clarke subgradient trajectories. S10–S12 study directional convergence under fixed norms. The examples in this collection vary the hypotheses and do not contradict DJK’s theorems.
 
 ## What the Lean files contain
 
