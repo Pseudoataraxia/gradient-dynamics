@@ -1,0 +1,14 @@
+.lake/
+.DS_Store
+*.olean
+*.ilean
+*.trace
+*.log
+*.private
+*.pem
+*.key
+
+__pycache__/
+*.pyc
+
+!commitments/*/public-key.pem

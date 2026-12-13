@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please include the statement identifier and release version when citing a claim."
+title: "Gradient Dynamics in Tame Geometry"
+type: software
+authors:
+  - name: "Pseudoataraxia"
+    website: "https://github.com/Pseudoataraxia"
+version: "0.1.0"
+date-released: 2026-12-13
+repository-code: "https://github.com/Pseudoataraxia/gradient-dynamics"
+url: "https://github.com/Pseudoataraxia/gradient-dynamics/releases/tag/v0.1.0"
+abstract: "Mathematical statements in Lean 4 on non-oscillation and directional convergence of gradient trajectories. This edition intentionally omits proofs."
