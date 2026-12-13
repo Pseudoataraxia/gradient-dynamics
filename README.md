@@ -59,10 +59,10 @@ The author has studied these questions for an extended period. The arguments now
 
 ## Review and collaboration
 
-The author welcomes independent examination of these statements, collaboration on the mathematics and the Lean formalization, and help with arXiv endorsement where appropriate. To contact the author, [open a GitHub issue](https://github.com/Pseudoataraxia/gradient-dynamics/issues/new) with the statement identifier and version. Please keep unpublished manuscripts out of public issues.
+The author welcomes independent examination of these statements, collaboration on the mathematics and the Lean formalization, and help with arXiv endorsement where appropriate. To contact the project, [open a GitHub issue](https://github.com/Pseudoataraxia/gradient-dynamics/issues/new) with the statement identifier and version. Please keep unpublished manuscripts out of public issues.
 
-## Versions, timestamps, and citation
+## Versions and timestamps
 
 The [signed manifest](commitments/v0.1.0/MANIFEST.tsv) links these statements to SHA-256 digests of 16 private manuscript snapshots. [Verification instructions](VERIFICATION.md) cover the signature, the RFC 3161 timestamp and the OpenTimestamps receipt. These records concern particular versions of documents. They do not establish correctness or scholarly priority.
 
-[Release history](CHANGELOG.md) tracks additions and corrections. To cite a claim, include its identifier, for example **Pseudoataraxia, *Gradient Dynamics in Tame Geometry*, v0.1.0, S02 (2026)**. See [citation metadata](CITATION.cff).
+[Release history](CHANGELOG.md) tracks additions and corrections.

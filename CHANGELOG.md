@@ -1,6 +1,6 @@
 # Release history
 
-Each version preserves its own statement files and commitments. Cite both the version and the statement identifier. A correction that changes a hypothesis, quantifier or conclusion will record what changed and identify the affected versions. A withdrawn entry keeps its identifier.
+Each version preserves its own statement files and commitments. Statement identifiers remain stable across versions. A correction that changes a hypothesis, quantifier or conclusion will record what changed and identify the affected versions. A withdrawn entry keeps its identifier.
 
 ## v0.1.0 · 2026-12-13
 
