@@ -8,7 +8,16 @@
 
 This project grew out of the author's study of steepest descent trajectories in machine learning and deep learning. As a training trajectory approaches a limit or escapes to infinity, its direction may settle. Can the trajectory still cross the same decision boundary infinitely often? If each trajectory crosses only finitely many times, can one bound the number of crossings simultaneously for every initialization and every choice of parameters in a given family?
 
-These questions led to a broader investigation of gradient dynamics.
+## Beyond the catalogue
+
+How long can two training runs look alike before their predictions diverge? Asking when a trajectory stops crossing a boundary led us to ask what determines the time of its last crossing, and what we could learn from the part of the trajectory already observed.
+
+We are developing two position papers. These working notes trace how the questions have changed.
+
+- **[From crossings to prediction](docs/PROGRAMME.md)** follows the mathematics from individual trajectories to families of solutions, asymptotic scales and the limits of partial observation.
+- **[Who changes the question?](docs/RESEARCH-PRACTICE.md)** describes how a researcher and AI systems can revise a programme together, and sketches a possible public site for collaborative investigation.
+
+Both notes are exploratory. The [30 proposed statements](STATEMENTS.md) and the scope of [v0.1.0](CHANGELOG.md) remain unchanged.
 
 ## Euclidean descent and a uniform bound
 
