@@ -53,7 +53,7 @@ The [Do–Jentzen–Kuckuck result on non-oscillation](https://github.com/formal
 
 An earlier, longer Lean development passed a local rebuild of the project's own proof files and an audit of the axioms used by the reported declarations. That run reused pinned compiled dependencies, including 545 earlier project modules. Its scope includes the ordinary gradient result.
 
-See the [catalogue comparison](SCOPE.md), [formalization report](FORMALIZATION.md) and [paper build instructions](papers/README.md). We welcome [corrections](https://github.com/Pseudoataraxia/gradient-dynamics/issues), especially about the assumptions, uniform bounds, and any mismatch between versions.
+See the [catalogue comparison](SCOPE.md), [formalization report](FORMALIZATION.md) and [paper build instructions](papers/README.md). We welcome [corrections](https://github.com/Pseudoataraxia/gradient-dynamics/issues).
 
 ## Earlier work in this repository
 
