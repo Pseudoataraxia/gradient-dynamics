@@ -31,7 +31,7 @@ Fix an o-minimal expansion of the real field and a dimension. Let $F_p$ be a joi
 
 $$
 \exists N\in\mathbb N\quad \forall (p,q), I, x\quad
-\#\pi_0\{t\in I:(t,x(t))\in A_{p,q}\}\le N,
+\left\lvert\pi_0\bigl\lbrace t\in I:(t,x(t))\in A_{p,q}\bigr\rbrace\right\rvert\le N,
 \qquad \dot x=-\nabla F_p(x).
 $$
 
