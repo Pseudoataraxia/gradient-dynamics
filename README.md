@@ -13,7 +13,9 @@ For each pair of families the manuscript claims **one finite bound that works fo
 | Elementary | [PDF](papers/elementary-en.pdf) · [LaTeX](papers/elementary-en.tex) | [初等版](papers/elementary-zh.pdf) · [源文件](papers/elementary-zh.tex) |
 | Structural | [PDF](papers/structural-en.pdf) · [LaTeX](papers/structural-en.tex) | [结构版](papers/structural-zh.pdf) · [源文件](papers/structural-zh.tex) |
 
-**Lean status.** The [local verification report](FORMALIZATION.md) covers an earlier, longer development. Its ordinary gradient theorem includes the [uniform proposition S02](verification/VERIFICATION.en.md). The Lean files at the root still contain the **30 intentional placeholders** from the [statement catalogue](STATEMENTS.md). Building that catalogue does not check the proofs in these manuscripts.
+**[Lean proof sources](https://github.com/Pseudoataraxia/gradient-dynamics/releases/download/lean-v0.2.0/gradient-dynamics-long-proof-0.2.0.zip) · [SHA-256](https://github.com/Pseudoataraxia/gradient-dynamics/releases/download/lean-v0.2.0/gradient-dynamics-long-proof-0.2.0.zip.sha256)** · [What was checked](FORMALIZATION.md)
+
+The separate archive contains the earlier, longer proof and the Lean derivations of the single-trajectory and uniform results. Start with `src/PublishedCatalogue.lean` in the archive. The [original catalogue](STATEMENTS.md) in this repository still has 30 deliberate placeholders. Its build checks the catalogue only. Neither shorter manuscript has a completed end-to-end Lean check.
 
 ## Origin, AI use and my role
 
