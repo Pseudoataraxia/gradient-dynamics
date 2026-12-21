@@ -8,4 +8,4 @@ Most of the mathematical arguments, Lean proofs and text of these manuscripts we
 
 With AI, I could obtain a proposed proof far more quickly than I could understand it. I am still working through the arguments and do not yet fully understand them. The manuscripts are still a long way from being clear enough for a reader to follow and check the proofs step by step.
 
-I would welcome help from specialists in checking the arguments, identifying gaps and explaining the ideas more clearly. In particular, does the proposed bound hold uniformly over all solutions, and do the formal statements capture the intended mathematical claims?
+I would welcome help from specialists in checking the arguments, identifying gaps and explaining the ideas more clearly.
