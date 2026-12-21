@@ -369,6 +369,90 @@ $\gamma\cap H$, giving at most $N$ components in space. This proves
 the assertion in (F), whether or not different time components have
 overlapping images.
 
+\para{A clock gives the space-time statement for one trajectory}
+In their paper on non-oscillation, Do, Jentzen and
+Kuckuck~\cite[Theorem~1.1]{DJKInc} consider a definable $C^1$
+potential on an open set in an arbitrary o-minimal expansion of
+the real field. For a given Euclidean gradient trajectory, the inverse
+image of any definable spatial set is a finite union of convex sets.
+The cited release includes a Lean formalization. The authors use
+the positive gradient, so we may apply their result to $-F$.
+
+Time is easily included. Put $\widetilde F(x,s)=F(x)-s$ on
+$U\times\R$. If $x'=-\nabla F(x)$, then
+\[
+       \frac{d}{dt}(x(t),t)=(-\nabla F(x(t)),1)
+                            =-\nabla\widetilde F(x(t),t).
+\]
+For a space-time test $A$, use the spatial test
+$\{(x,s)\in U\times\R:(s,x)\in A\}$ in the enlarged space.
+If the interval includes endpoints, apply the theorem on its
+interior and put back at most two points. Thus both space-time
+finiteness for one trajectory and conjecture (F) already follow
+from this work.
+
+\para{Varying the tests after fixing the trajectory}
+The project directed by Silveti-Falls~\cite[Theorem~1.1 and
+Corollary~5.4]{SF26} treats locally Lipschitz definable potentials
+on open sets in polynomially bounded o-minimal expansions of the
+real field. Solutions need only be locally absolutely continuous
+and satisfy the negative Clarke subgradient inclusion almost
+everywhere. The result also covers the inclusion given by the
+pointwise convex hull of a definable conservative field. Here the
+field is locally bounded, has nonempty values and relatively closed
+graph, and obeys a chain rule. Along each absolutely continuous
+curve, almost everywhere all field values paired with the velocity
+give the derivative of the potential. Josz~\cite[p.~7]{Josz23}
+explicitly recorded the conjecture for a single trajectory in
+the locally Lipschitz setting. The cited corollary gives the following
+order of quantifiers for a fixed trajectory $x$ and a definable
+family $E$,
+\[
+       \exists N(x,E)\quad\forall q,\qquad
+                 n\{t:(x(t),q)\in E\}\le N(x,E).
+\]
+The dependence on the trajectory is made explicit on p.~35 of
+\cite{SF26}.
+
+This distinction helps locate our first question. Applying the
+induction of that corollary in the smooth setting of
+\cite[Theorem~1.1]{DJKInc} gives uniformity over tests for a fixed
+trajectory in an arbitrary o-minimal structure. To see which constants
+still depend on the trajectory, suppose $y'=V(y)$ with $V$ definable.
+Fix a $C^1$ solution $y$ for which the inverse image of each definable
+spatial set has finitely many components. We can use the augmented
+trajectory $y(t)=(x(t),t)$ above.
+
+Induct on the number of test parameters. The case of no parameter
+is precisely the hypothesis. Write the last parameter as $a$ and the
+others as $q'$. Take a smooth cylindrical cell decomposition in the
+$a$ direction. We need to know which base cell contains $(y,q')$ and
+how $a$ compares with the boundary graphs $h(y,q')$. For each base
+cell include the locus where $(V(y),0)$ is tangent to it, and on
+this locus include the three sign sets of
+\[
+                          D h(y,q')[(V(y),0)] .
+\]
+This finite list of tests has one fewer parameter. By induction, for
+fixed $q'$ we can cut at all boundary points of their inverse images,
+with a bound on the number of cuts independent of $q'$. On each
+remaining open interval the curve lies in its base cell and hence
+its velocity is tangent. Each graph value has derivative of fixed
+weak sign and is monotone. Comparison with the number $a$ gives at
+most three intervals per graph, for the two strict inequalities and
+equality. Keeping the cut points separately gives a bound independent
+of $(q',a)$.
+
+This last step is short, but it starts with counts for a finite list
+of parameter-free tests along the given trajectory. Changing the
+initial point, or just changing the branch from the same initial
+point, brings us back to those counts. Problem 1 asks for one
+$N(\mathcal F,\mathcal A)$ fixed in advance for all initial points,
+branches, intervals and potential parameters. Problem 2 also asks
+for a common function definable in the original structure whose drop
+between the actual endpoints controls variation on every subinterval
+of every solution.
+
 Why should a bound for one trajectory extend to the whole family?
 If the solution map were definable, cell decomposition of the family
 of hitting times would suffice. Even for $F(x)=x^2/2$ the solution
@@ -422,25 +506,6 @@ problem. A jump of an indicator across a surface cannot be controlled
 by a modulus of a small arc length. Our potential for such a test need
 not be continuous.
 
-\para{When is the bound chosen?}
-Do, Jentzen and Kuckuck~\cite[Theorem~1.1]{DJKIncidence} have established
-nonoscillation for an individual Euclidean gradient trajectory of a
-definable $C^1$ potential in an arbitrary o-minimal expansion of the real
-field. Their result includes a Lean formalization. Even a test depending
-on time fits this formulation. Set $G(s,x)=F(x)-s$. If $x'=-\nabla F(x)$,
-then $(t,x(t))$ is a negative gradient trajectory of $G$. The times when
-the original trajectory meets a space-time target are precisely the
-times when the lifted trajectory meets the same set as a spatial target.
-
-In the nonsmooth setting, the project directed by
-Silveti-Falls~\cite[Theorem~1.1 and Corollary~5.4]{SFIncidence} treats
-Clarke trajectories and conservative fields in polynomially bounded
-structures. Its corollary gives a bound for an entire definable family
-of tests once the trajectory is fixed. Here even the initial point and
-the solution branch can be chosen after the bound. We also seek a
-single definable function whose drop controls every segment. These
-comparisons concern the stated conclusions. We make no priority claim.
-
 \para{Spherical projection}
 The analytic result in~\cite[Sections~8 and~9]{KMP00} includes a local
 uniform estimate and a treatment of the Riemannian case. Do, Jentzen
@@ -489,6 +554,105 @@ proper analytic maps considered in~\cite[p.~768]{KMP00}, bounded
 local coordinates can be read using the unique inverse branch.
 Section~\ref{sec:gradient} derives a limit for the lift and a length
 bound for fixed local data.
+
+\para{Scope of the metric results}
+The spherical length theorem just cited comes from~\cite{DJK26}.
+In their paper on non-oscillation, Do, Jentzen and
+Kuckuck~\cite[Theorem~1.3]{DJKInc} give a conditional result at
+one end of the interval for a definable locally Lipschitz positive
+definite metric. Choose the end and a reference point $p$. Use
+$y=x-p$ or $y=(x-p)/|x-p|^2$, with the tail avoiding $p$ in the
+second case. The hypotheses include $\liminf |y|=0$ at that end.
+After multiplication by a suitable positive definable factor the
+transformed metric must extend to a definable locally Lipschitz
+positive definite metric on a ball about zero. The hitting times
+from a given interior point to the chosen end form a finite union
+of intervals. Section~\ref{sec:gradient} below gives specific
+conditions for compact coordinate boxes. Pointwise positivity
+alone supplies no global lower bound. Section~8 of~\cite{DJKInc}
+also treats nonnegative changes of time, variation of observations
+on a given trajectory and unit tangents.
+
+\para{Connections between the proofs}
+How do we measure angular motion on rapidly shrinking spheres?
+Kurdyka, Mostowski and Parusi\'nski~\cite[Proposition~6.2 and
+Theorem~7.1]{KMP00} select a scale by characteristic exponents and
+use quantities of the form $f/r^\ell$ to construct a control function
+for spherical length. In the spherical length paper, Do, Jentzen
+and Kuckuck~\cite[Section~1.6 and Proposition~5.3]{DJK26} divide the
+radius-energy plane into bands and change the energy coordinate.
+On suitable intervals of small radii they obtain an estimate of
+the form
+\[
+ \int_a^b |\theta'(t)|\,dt
+ \le Q(a)-Q(b)+\int_a^b m(r(t))|r'(t)|\,dt .
+\]
+Here $\theta$ is the angular variable, $Q$ is a bounded function
+evaluated along the motion and $m$ is integrable in radius. The
+last term still needs an estimate, since the radius may pass through
+the same short interval many times.
+
+Ding~\cite[Sections~1.2, 1.3 and 7--9]{Ding26} uses a related energy
+change on normal spheres whose centers move on a lower dimensional
+graph. The argument estimates the contribution of the moving center,
+separates groups by levels admitting only one direction of crossing,
+and extends the requisite levels into the balls. This allows
+comparisons across visits even if the distance vanishes in between.
+The work directed by Silveti-Falls~\cite[Section~3]{SF26} treats
+spheres and balls together and explains how to truncate the derivative
+of the scale and handle nonsmooth pieces. The non-oscillation paper
+of Do, Jentzen and Kuckuck~\cite[Sections~2--6]{DJKInc} uses induction
+on intervals of a given trajectory, compares energies for bounded
+normal displacements, separates levels on spherical caps and rules
+out the relevant returning excursions.
+
+Sections~9--14 of the present paper encounter these geometric issues
+as well. Consider one upward crossing. With errors in the velocity,
+a level that allowed passage in only one direction can now be crossed
+in reverse. We need to bound the total cost of all such passages with
+tests chosen before the solution. Equation~\eqref{eq:number} controls
+the positive increments of an integer on any finite family of
+intervals with disjoint interiors. In \eqref{eq:contact} the two
+potentials order the contacts in the same way, allowing finitely many
+comparison values to be fixed once and for all. Finally
+\eqref{eq:full-cut} estimates variation on any prescribed sample.
+All internal cuts can then cancel while retaining the drop of one
+potential between the endpoints. This comparison of statements
+and arguments makes no claim of priority.
+
+\para{Origin, use of AI and status of verification}
+The person releasing this work came to the problem through the study
+of optimization in deep learning and used AI systems to pursue it.
+These systems generated the mathematical arguments, Lean proofs
+and manuscripts in both languages. GPT-6.3 Astra carried out the
+principal proof development, formalization and writing for this
+manuscript. Gemini 4 Neon also contributed proofs, examples and an
+independent rewrite. According to the project record, GPT-6 Pro,
+GPT-6.2 Astra and GPT-6 Astra contributed to earlier arguments in
+the wider project. Claude Fable 5.2, Claude Opus 5.5 and Claude
+Fable 5.1 provided support. Claude Fable 5, Claude Opus 4.6 and
+GPT-5.5 Pro gave limited assistance in organizing the initial ideas.
+
+\emph{A note from the person sharing this work.}
+My role here is to share these materials for expert review.
+I am still working through the arguments and do not yet fully
+understand them. I claim no personal credit for the proof ideas or
+technical details.
+
+With AI, many of us can now generate a candidate proof quite quickly.
+In my view, understanding an argument, checking it and making it clear
+enough for others to judge matter more than being the first to post it.
+
+An earlier, longer proof passed a local rebuild of the
+project's own files with pinned dependencies and a transitive axiom
+audit of the reported declarations, including the uniform hitting
+result for ordinary gradient flows (catalogue statement S02). This run reused 545 compiled
+modules from earlier project work. The record does not establish
+that every revision in this paper has been checked or that the
+entire original catalogue has been proved. Expert review is invited,
+particularly of the correspondence between the mathematical
+hypotheses and the formal statements, the quantifiers on uniform
+constants, and the revised geometric arguments.
 
 Why pass from solutions to directed pairs of states? Consider joining
 records of several runs. The final point of one record may differ from
@@ -7379,7 +7543,7 @@ With the entrywise inner product on matrix components, set
              [(u,w),(\bar u,\bar w)]
                      =\tfrac12 (u\cdot\bar w+w\cdot\bar u).
 \]
-The operator norm of this fixed form is $1/2$. For any variation
+The operator norm of this fixed form is at most $1/2$. It equals $1/2$ in positive dimension and is zero in dimension zero. For any variation
 $h=dx$, $K=dM=K^\top$, direct multiplication gives
 \[
  \begin{aligned}
@@ -7970,28 +8134,6 @@ to a feasible velocity. In general one cannot separate the two
 lower limits of thickness-dependent charges.
 \end{proof}
 
-\section*{Origin of the work and scope of verification}
-I came to this question while studying optimization in deep learning.
-I used GPT-6.3 Astra to investigate it. The mathematical arguments,
-Lean proofs and manuscripts were generated by AI, primarily GPT-6.3
-Astra. Gemini 4 Neon contributed proof work, examples and an independent
-rewrite.
-
-My role here is to share the material for expert review. I am still working through the arguments and do not yet fully understand them. I claim no personal credit for the proof ideas or technical details.
-
-With AI, many of us can now generate a candidate proof quite quickly. In my view, understanding an argument, checking it and making it clear enough for others to judge matter more than being the first to post it.
-
-The project locally checked an earlier, longer proof in Lean. That run
-reused pinned libraries and 545 previously compiled project modules.
-The uniform statement S02 occurs in the checked ordinary gradient
-theorem. In particular, the older proof and the present text use
-different arguments for parts of Section~14. The check cannot certify
-every step of this exposition or all the applications. The
-\href{https://github.com/Pseudoataraxia/gradient-dynamics/blob/v0.2.0/FORMALIZATION.md}{verification report}
-distinguishes the results from the earlier catalogue of statements.
-I invite expert review of the mathematics, the formal definitions and
-their correspondence.
-
 \begin{thebibliography}{99}
 
 \bibitem{Denef}
@@ -8004,17 +8146,6 @@ Y.~Ding,
 \emph{Non-oscillation of real analytic gradient trajectories},
 \href{https://arxiv.org/abs/2612.21513v1}{arXiv:2612.21513v1},
 14 December 2026.
-
-
-\bibitem{DJKIncidence}
-T.~Do, A.~Jentzen and B.~Kuckuck,
-\href{https://github.com/formalmaths/gradient-nonoscillation/releases/tag/v1.0.0}{\emph{Non-oscillation of gradient trajectories for definable potentials}},
-version 1.0.0, 20 December 2026. Paper and Lean formalization.
-
-\bibitem{SFIncidence}
-A.~Silveti-Falls (project director),
-\href{https://github.com/tonysf/nonsmooth-nonoscillation/blob/8ce3e8f4bb77664fd532ed2e3227c8d28347f1b4/Nonoscillation.pdf}{\emph{Nonoscillation of subgradient trajectories in polynomially bounded
-o-minimal structures}}, 2026. Paper and Lean formalization.
 
 \bibitem{DJK26}
 T.~Do, A.~Jentzen and B.~Kuckuck,
@@ -8052,6 +8183,32 @@ the real field with power functions},
 T.~Tao,
 \href{https://terrytao.wordpress.com/2010/10/16/245a-notes-5-differentiation-theorems/}{245A,
 Notes 5: Differentiation theorems}, lecture notes, 16 October 2010.
+
+\bibitem{DJKInc}
+T.~Do, A.~Jentzen and B.~Kuckuck,
+\href{https://github.com/formalmaths/gradient-nonoscillation/releases/tag/v1.0.0}{\emph{Non-oscillation
+of gradient trajectories for definable potentials}},
+version 1.0.0, 20 December 2026, manuscript and Lean formalization.
+
+\bibitem{SF26}
+A.~Silveti-Falls (project director),
+\href{https://github.com/tonysf/nonsmooth-nonoscillation/blob/8ce3e8f4bb77664fd532ed2e3227c8d28347f1b4/Nonoscillation.pdf}{\emph{Nonoscillation
+of subgradient trajectories in polynomially bounded o-minimal structures}},
+manuscript accompanying the
+\href{https://github.com/tonysf/nonsmooth-nonoscillation/tree/8ce3e8f4bb77664fd532ed2e3227c8d28347f1b4}{Lean
+formalization}, revision of 15 December 2026.
+
+\bibitem{Josz23}
+C.~Josz,
+\emph{Global convergence of the gradient method for functions definable
+in o-minimal structures},
+\href{https://arxiv.org/abs/2303.03534v1}{arXiv:2303.03534v1},
+6 March 2023.
+
+\bibitem{Wilkie}
+A.~J.~Wilkie,
+\href{https://www.numdam.org/item/AST_2009__326__131_0/}{O-minimal structures},
+\emph{Ast\'erisque} \textbf{326} (2009), Exp.~985, 131--142.
 
 \end{thebibliography}
 

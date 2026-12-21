@@ -17,6 +17,14 @@ The separate OpenTimestamps receipt had pending calendar attestations at publica
 
 On 21 December 2026 UTC we compared all 20 archived files locally with the public manifest. All 20 digests matched. The manifest signature and RFC 3161 response also verified locally. A reader needs the original bytes to repeat the comparison for a private file. The digest of a file that cites another document does not cover the contents of the cited document.
 
+## The first snapshot and the individual-trajectory question
+
+In M01, equation (1.1) and Theorem 1 ask about one trajectory at a time. The archived text identifies its argument as a candidate proof without external peer review or formal verification at that date. Its Euclidean claim covers the conclusion of [Do, Jentzen and Kuckuck, Theorem 1.1](https://github.com/formalmaths/gradient-nonoscillation/releases/tag/v1.0.0). For their positive gradient convention, negate the potential. For a spatial set $A$, use the space-time target $\mathbb R\times A$. Conversely, a clock coordinate converts time-dependent tests to spatial tests as explained in [related work](RELATED-WORK.md).
+
+The public [S01 statement](https://github.com/Pseudoataraxia/gradient-dynamics/blob/v0.1.0/GradientDynamics/S01.lean) uses open time intervals. Any included endpoints add at most two singletons. The December 13 catalogue and the commitment to M01 predate the December 20 GitHub release of the Do–Jentzen–Kuckuck paper and Lean development. That release made a proof public before the present manuscripts appeared. These dates alone do not tell us who obtained a correct proof first.
+
+## The new edition
+
 The present manuscripts, their translations and the Lean developments are later works. Their arguments, scope and organization have changed. The December 13 timestamp cannot be applied to them. It establishes neither the completeness or correctness of an earlier argument nor authorship or priority. In particular, the date of a statement, the date of a private draft and the date a complete proof becomes available to readers are distinct.
 
 The [original release](https://github.com/Pseudoataraxia/gradient-dynamics/releases/tag/v0.1.0) remains available. The separate [v0.2.0 checksum list](SHA256SUMS) covers the new public papers, sources, review material and the old manifest itself. Run `shasum -a 256 -c SHA256SUMS` in a checkout of the v0.2.0 tag. The release record on GitHub gives the publication time of this edition. The new checksums identify files and have no independent timestamp certificate.

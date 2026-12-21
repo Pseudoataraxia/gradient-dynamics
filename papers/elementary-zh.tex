@@ -203,6 +203,32 @@ Kurdyka \cite[第 781 页，猜想 (F)]{K98} 把问题放到任意一个 $o$-极
 
 取 $A=\mathbb R\times H$。每个命中时间分量在连续映射 $x$ 下的像连通，这些像的并恰好是 $\gamma\cap H$，所以空间交集至多也有 $N$ 个分量。这就给出猜想 (F) 的结论。不同时间段的像即使重合也无妨。
 
+\par\medskip\noindent\textbf{逐轨的时空测试已有直接归约。}\enspace  Do、Jentzen 和 Kuckuck 的不振荡论文 \cite[定理 1.1]{DJKInc} 在任意 $o$-极小实域扩张中处理开域上的可定义 $C^1$ 势。给定一条欧氏梯度轨道和一个可定义的空间集合，其逆像是有限个凸集的并。该版本随附 Lean 形式化。原文写正梯度，因此用 $-F$ 就得到我们的负梯度约定。
+
+时间坐标也可以直接加进去。在 $U\times\mathbb R$ 上置 $\widetilde F(x,s)=F(x)-s$。若 $x'=-\nabla F(x)$，则
+\[
+       \frac{d}{dt}(x(t),t)=(-\nabla F(x(t)),1)
+                            =-\nabla\widetilde F(x(t),t).
+\]
+给定时空测试 $A$，在增广空间检验 $\{(x,s)\in U\times\mathbb R:(s,x)\in A\}$ 即可。区间若含端点，可在内部用定理，再将至多两个端点逐一加回。故一条轨道上的时空有限性和猜想 (F) 都有此前工作的直接证明。
+
+\par\medskip\noindent\textbf{固定轨道以后，还能让测试集变化。}\enspace  Silveti-Falls 主持的工作 \cite[定理 1.1、推论 5.4]{SF26} 在多项式有界的 $o$-极小实域扩张中，允许开域上局部利普希茨的可定义势。解只须局部绝对连续并几乎处处满足 Clarke 负次梯度包含。其结论还适用于可定义保守场逐点取凸包所给的包含。这里的保守场局部有界、取非空值、图相对闭，且沿每一条绝对连续曲线，几乎处处所有场值同曲线速度的配对都等于势的导数。Josz \cite[第 7 页]{Josz23} 曾明确写出局部利普希茨情形的逐轨猜想。上述推论还给出如下量词次序。对给定轨道 $x$ 及可定义族 $E$，
+\[
+        \exists N(x,E)\quad\forall q,\qquad
+                 n\{t:(x(t),q)\in E\}\le N(x,E).
+\]
+原文第 35 页特意指出此处保留对轨道的依赖。
+
+这一点对理解问题一很有帮助。将该推论的归纳用于 \cite[定理 1.1]{DJKInc} 的光滑情形，就能在任意 $o$-极小结构中得到固定轨道后的测试族一致性。为看清其中哪些常数仍依赖轨道，设 $y'=V(y)$，其中 $V$ 可定义，$y$ 是一条固定的 $C^1$ 解，并已知每个可定义空间集合的逆像只有有限个分量。可以取上面的 $y(t)=(x(t),t)$。
+
+对测试参数个数归纳。无参数时正是所给假设。写最后一个参数为 $a$，其余为 $q'$，在 $a$ 方向作光滑柱状胞腔分解。只需知道 $(y,q')$ 在哪个底胞腔中，以及 $a$ 同各张边界图 $h(y,q')$ 的大小关系。对每个底胞腔，另列方向 $(V(y),0)$ 切于它的点集，并在其上列出
+\[
+                         D h(y,q')[(V(y),0)]
+\]
+的三种符号集。这都是参数少一个的有限批测试。由归纳，固定 $q'$ 后把这些逆像的边界点全部切开，段数有与 $q'$ 无关的上界。每个剩余开段上曲线在相应胞腔内，速度自然相切。各图值的导数定号，故图值单调。同一个实数 $a$ 比较时，每张图至多分成小于、等于、大于的三段。将切点本身单列，就有独立于 $(q',a)$ 的界。
+
+最后这一步很短，但归纳的起点是这条轨道对有限批无参数集合的命中数。改换初值，甚至只改换同一初值的解分支，都要重新面对这些数。问题一要求事先给出 $N(\mathcal F,\mathcal A)$，同一个数约束所有这样的起点、分支、区间和势参数。问题二进一步要求给出一个在原结构内可定义的公共函数，在每条解的每个子段上按实际端点支付变差。
+
 逐条有限与全族一致之间有实质差距。如果已知整个解映射可定义，对命中时间族作胞腔分解就足够了。可是即使 $F(x)=x^2/2$，解 $x(t)=e^{-t}x(0)$ 对非零初值也不在半代数结构内可定义。我们要在描述方程与测试的原结构内工作。证明中只对静态资料作可定义选择，也不由此宣称所有初值的流或 Kurdyka 同页所问的梯度回缩可在某个扩张中联合定义。
 
 取实值观测 $g(p,q,t,x)$，在给定族上联合可定义，且 $0\le g\le1$。将阈值 $u$ 看作新参数，对所有测试 $\{g>u\}$ 使用同一个 $N$。任取一列有限时刻，每个命中分量至多造成两次指示值的改变。对相邻读数用
@@ -213,18 +239,13 @@ Kurdyka \cite[第 781 页，猜想 (F)]{K98} 把问题放到任意一个 $o$-极
 \]
 先在这列时刻上求和再积分，得到 $V_g\le2N$。这里只积有限个阶梯函数，甚至不用假设 $t\mapsto g(p,q,t,x(t))$ 可测。反向取集合指示即可。于是对每个固定的可定义族，一致命中也就控制了所有相应的有界读数的累计变化。
 
-为什么强调这个函数可定义？已知全族变差有界时，从某一状态出发，把所有可延续段和所有有限采样上的变差取上确界，也能得到有界函数。把一条已给定的轨道段拼在后续段之前，就证明了所需的下降不等式。但这个上确界同时涉及任意长的采样和可能不可定义的解。本文在原结构内给出一个共同的上界函数，无须为上述上确界寻找定义式。取 $U_g$ 本身作读数，它的端差已经给出一个有限可定义端差估计。第十七节将从一般定理推出这里的两个结论。
+为什么强调端点势可定义？已知全族变差有界时，从某一状态出发，把所有可延续段和所有有限采样上的变差取上确界，也能得到有界函数。把一条已给定的轨道段拼在后续段之前，就证明了所需的下降不等式。但这个上确界同时涉及任意长的采样和可能不可定义的解。本文在原结构内给出一个共同的上界函数，无须为上述上确界寻找定义式。取 $U_g$ 本身作读数，它的端差已经给出一个有限可定义端差估计。第十七节将从一般定理推出这里的两个结论。
 
 \subsection{几项已有结果和本文的范围}\label{sub:1.6}
 
 先前的工作已经给出几种很强的一致估计。比较时需要同时问，势和度量可以怎样变动，所控制的又是轨道的哪一个量。
 
 \par\medskip\noindent\textbf{轨道长度。}\enspace  对有界开域上的一个可定义 $C^1$ 函数，Kurdyka \cite[定理 2]{K98} 给出全部负梯度轨道的共同长度界。更精确地，从 $P$ 到 $Q$ 的轨道长受 $|F(P)-F(Q)|$ 的一个可定义的连续递增模控制，模在零处趋于零。因此用两端来估计中间一段，以及对初值取统一常数，在长度问题中已有先例。本文允许观测在曲面处跳跃。这样的观测不能靠一个小长度模来控制，给出的势也不要求连续。
-
-\par\medskip\noindent\textbf{在哪一步选上界？}\enspace
-Do、Jentzen 和 Kuckuck 的另一篇工作\cite[定理 1.1]{DJKIncidence} 已经在任意 $o$-极小实域扩张中证明了可定义 $C^1$ 势的单条欧氏梯度轨道不振荡，并给出了 Lean 形式化。把时间也放进测试集合并不难。令 $G(s,x)=F(x)-s$。若 $x'=-\nabla F(x)$，则 $(t,x(t))$ 正好是 $G$ 的负梯度轨道。原来的时空集合在多一维的空间里就是普通的空间集合，命中时刻完全相同。
-
-在非光滑问题中，Silveti-Falls 主持的工作\cite[定理 1.1 与推论 5.4]{SFIncidence} 在多项式有界结构中处理 Clarke 轨道与保守场。其推论在固定轨道之后，对一整个可定义测试族给出共同上界。本文问，能否在选初值和解分支之前就定好这个界？更进一步，能否找到同一个可定义函数，用它在两端的下降量控制任意一段上的变差？这里比较的是各项结论的量词，不据此主张优先权。
 
 \par\medskip\noindent\textbf{球面投影。}\enspace  解析情形的工作 \cite[第 8、9 节]{KMP00} 已包含局部一致估计及黎曼情形。Do、Jentzen 和 Kuckuck \cite[第 2 版，定理 1.1]{DJK26} 证明，对任意 $o$-极小实域扩张中可定义的 $C^1$ 势，一条欧氏负梯度轨道投到任意中心的单位球面后长度有限。域、时间区间和轨道的像都可无界。本文取
 \[
@@ -235,6 +256,27 @@ Do、Jentzen 和 Kuckuck 的另一篇工作\cite[定理 1.1]{DJKIncidence} 已�
 \par\medskip\noindent\textbf{集合与符号。}\enspace  Ding \cite[第 1 版，定理 1.1、1.2 及推论 1.3]{Ding26} 考察实解析黎曼流形上的解析梯度轨道，假设时间区间为 $[0,\infty)$ 且 $\omega$ 极限集为单点 $p$。解析函数芽沿轨道最终定号。对在受限解析函数与所有实幂函数扩张的实域中可定义的集合芽，轨道最终留在其中或留在外面。若在轨道各点及 $p$ 处都有这样的芽，则全程有有限多个命中时间分量，特别适用于次解析集合。该文取正梯度，换势的符号即可通用。变化的解析度量需要另作归约。第十七节会给出一个固定双线性型的表示，并证明紧坐标盒中所需的一致正性。那里还说明从有限命中到闭解析集的整条包含或有限相交，需要用到解析延拓。
 
 \par\medskip\noindent\textbf{方向和提升。}\enspace  在速度非零的尾部把负梯度归一化，就能控制单位切向量的变差。对趋向 $a$ 且不最终停住的轨道，测试到 $a$ 的距离平方的导数符号，得到距离最终严格递减。对第 768 页 \cite{KMP00} 所述的适当解析映射，还能沿唯一逆支读回有界局部坐标。第十七节给出提升极限和固定局部资料下的提升长度界。这里各结论有共同的来源，也有各自的附加条件。
+
+\par\medskip\noindent\textbf{度量的范围。}\enspace  两篇 Do、Jentzen 和 Kuckuck 的论文回答了不同的问题。上面引用的球面长度定理出自 \cite{DJK26}。不振荡论文 \cite[定理 1.3]{DJKInc} 对可变度量给出带条件的单端结论。设度量矩阵可定义、局部利普希茨且正定。选定区间的一端和参考点 $p$，平移后用 $y=x-p$ 或 $y=(x-p)/|x-p|^2$。在后一种情形，尾段须避开 $p$。要求趋向所选端时 $\liminf |y|=0$，并要求变换后的度量在乘上适当的正可定义因子后，能在含零的小球上延拓成可定义、局部利普希茨的正定度量。结论是从给定内点到所选端的命中集为有限个区间的并。第十七节处理紧坐标盒所用的是另一组具体的度量条件，不能仅从每点正定推得全域有共同下界。该不振荡论文第八节还讨论非负变速、沿给定轨道的观测变差及单位切向量。
+
+\par\medskip\noindent\textbf{证明方法的联系。}\enspace  对一个迅速缩小的球，怎样看清球面方向转过的角度？Kurdyka、Mostowski 和 Parusiński \cite[命题 6.2、定理 7.1]{KMP00} 用特征指数选择尺度，考察形如 $f/r^\ell$ 的量，构造控制球面长度的函数。Do、Jentzen 和 Kuckuck 在球面长度论文 \cite[小节 1.6、命题 5.3]{DJK26} 中按半径和能量分带，重新标定能量。在相应的小半径区间，他们得到形如
+\[
+ \int_a^b |\theta'(t)|\,dt
+ \le Q(a)-Q(b)+\int_a^b m(r(t))|r'(t)|\,dt
+\]
+的估计。这里 $\theta$ 表示角向变量，$Q$ 是沿运动读出的有界函数，$m$ 对半径可积。最后一项仍须估计，因为半径可以反复经过同一小区间。
+
+Ding \cite[小节 1.2、1.3 及第 7 至 9 节]{Ding26} 把相近的能量变换用在中心沿低维图移动的法球上，估计中心运动的贡献，利用单向穿越的高度分隔相邻各组，再把所需高度延入球内。这样即使两次远离之间距离变成零，仍能比较进出两侧。Silveti-Falls 主持的工作 \cite[第 3 节]{SF26} 对球和球面一起处理，并说明怎样截断刻度的导数及处理非光滑片。Do、Jentzen 和 Kuckuck 的不振荡论文 \cite[第 2 至 6 节]{DJKInc} 在给定轨道的区间上归纳，比较有界法向位移的能量，在球冠上分隔能级，并排除向外走后又折返的相应情形。
+
+本文第九至十四节也要解决这些几何困难。区别可从一次上穿看出来。如果有速度误差，原本单向的高度仍可能被反向越过。我们须估计全部这类越过的总费用，而且费用表必须在选解之前就定好。式 (46) 同时控制任意有限组内部不交子段上的标号正增量。式 (59) 用两种势在交界处的相同次序，一次选定有限个比较值。最后式 (63) 对任意给定的有限样本计变差。这样首尾两点保留一个势差，内部切口可全部相消。这里比较的是各项结论的范围和论证的联系，不作优先权主张。
+
+\par\medskip\noindent\textbf{稿件来源及核验范围。}\enspace  发布者从深度学习中的优化问题出发，借助人工智能系统开展这项研究。本文的数学论证、Lean 证明和中英文稿由这些系统生成。GPT-6.3 Astra 承担本稿的主要证明、形式化和写作。Gemini 4 Neon 也参与了证明、例子和独立改写。按发布者对整个项目的记录，早期论证还有 GPT-6 Pro、GPT-6.2 Astra、GPT-6 Astra 参与，Claude Fable 5.2、Claude Opus 5.5、Claude Fable 5.1 提供辅助，Claude Fable 5、Claude Opus 4.6 和 GPT-5.5 Pro 在起初整理想法时有少量参与。
+
+以下是转述者的说明。我在这里所做的是把这些材料转给大家审阅。我尚未完全理解其中的论证，正在逐步研读。我不就证明思路或技术细节主张个人功劳。
+
+有了人工智能，今天许多人都能很快得到一份候选证明。在我看来，比起谁先把它发出来，更重要的是谁能真正读懂它、检验它，并把它讲清楚，让其他人也能判断它是否成立。
+
+早期较长的证明已经在固定依赖下完成项目自身文件的本地复编，并检查了所报告声明的传递公理，其中包括普通梯度的全族命中命题 S02。此次复编沿用了先前项目的 545 个已编模块。这项记录不能代替对本稿改写的逐项核验，也未覆盖原命题目录的全部内容。请专家特别审查从数学假设到形式化声明的对应、共同常数的量词和改写后的几何论证。
 
 为何要从一条精确轨道进一步走到有向点对？把若干段实验记录接在一起，相邻记录的末点与首点未必相同。即使各段都是真解，在有缺口的地方也不能直接消去势值。又如从有限时刻表重建一段运动，只有相邻位置和时差可用。下一步先说明什么样的端差能检测这些缺口，再把偏离方程的费用也写成两点之间的量。第四节的定理同时回答这两个问题。
 
@@ -2972,7 +3014,7 @@ $D_\#(P,Q)=(D(P,Q)-v(P)+v(Q))_+$，无穷价仍取无穷。式 (8) 的右端用 
         [(u,w),(\bar u,\bar w)]
                    =\tfrac12(u\cdot\bar w+w\cdot\bar u).
 \]
-此型的算子范数为 $1/2$。对任一变化 $h=dx$、$K=dM=K^\top$，直接相乘得
+此型的算子范数至多为 $1/2$。正维时取等，零维时为零。对任一变化 $h=dx$、$K=dM=K^\top$，直接相乘得
 \[
  \begin{aligned}
     \relax [dZ,dZ]&=h^\top Mh+h^\top Kx
@@ -3205,13 +3247,6 @@ $\|D_j-D_l\|\le k_i(|a_j-c|+|a_l-c|)\|DC_y(y)\|$。
 \]
 它的分割上价加标签费就支配 $E$，由三角不等式即可。这些见证可随厚度改变，只须对充分小的每个厚度分别几乎处处存在。若保留末项且不预定 $u$，取 $u=x'$ 及可见最优报价，等号可以达到。若删末项，则要真有一张命中支将 $u$ 送到可行速度。一般不能拆开两项随厚度变化的下极限。
 \end{proof}
-\section*{研究缘起与核验范围}
-我在研究深度学习中的优化问题时遇到这个问题，随后用 GPT-6.3 Astra 做了这项研究。数学论证、Lean 证明和文稿主要由 GPT-6.3 Astra 生成。Gemini 4 Neon 也参与了部分证明、例子和独立改写。我在这里所做的是把这些材料转给大家审阅。我尚未完全理解其中的论证，正在逐步研读。我不就证明思路或技术细节主张个人功劳。
-
-有了人工智能，今天许多人都能很快得到一份候选证明。在我看来，比起谁先把它发出来，更重要的是谁能真正读懂它、检验它，并把它讲清楚，让其他人也能判断它是否成立。
-
-项目在本地用 Lean 核验过一份较早的长证明。这次复编使用了固定版本的基础库和 545 个已经编译的项目模块。原目录中跨解取统一上界的命题 S02 是其中普通梯度定理的一项结论。长证明和本文第十四节的部分推导采用了不同的方法。已有核验不能逐步担保本文的论证，也没有涵盖全部应用。详见\href{https://github.com/Pseudoataraxia/gradient-dynamics/blob/v0.2.0/verification/VERIFICATION.zh.md}{核验说明}。恳请专家审阅数学推理、形式定义及二者的对应关系。
-
 \begin{thebibliography}{99}
 
 \bibitem{Denef}
@@ -3224,17 +3259,6 @@ Y.~Ding,
 \emph{Non-oscillation of real analytic gradient trajectories},
 \href{https://arxiv.org/abs/2612.21513v1}{arXiv:2612.21513v1},
 14 December 2026.
-
-
-\bibitem{DJKIncidence}
-T.~Do, A.~Jentzen and B.~Kuckuck,
-\href{https://github.com/formalmaths/gradient-nonoscillation/releases/tag/v1.0.0}{\emph{Non-oscillation of gradient trajectories for definable potentials}},
-version 1.0.0, 20 December 2026. Paper and Lean formalization.
-
-\bibitem{SFIncidence}
-A.~Silveti-Falls (project director),
-\href{https://github.com/tonysf/nonsmooth-nonoscillation/blob/8ce3e8f4bb77664fd532ed2e3227c8d28347f1b4/Nonoscillation.pdf}{\emph{Nonoscillation of subgradient trajectories in polynomially bounded
-o-minimal structures}}, 2026. Paper and Lean formalization.
 
 \bibitem{DJK26}
 T.~Do, A.~Jentzen and B.~Kuckuck,
@@ -3272,6 +3296,32 @@ the real field with power functions},
 T.~Tao,
 \href{https://terrytao.wordpress.com/2010/10/16/245a-notes-5-differentiation-theorems/}{245A,
 Notes 5: Differentiation theorems}, lecture notes, 16 October 2010.
+
+\bibitem{DJKInc}
+T.~Do, A.~Jentzen and B.~Kuckuck,
+\href{https://github.com/formalmaths/gradient-nonoscillation/releases/tag/v1.0.0}{\emph{Non-oscillation
+of gradient trajectories for definable potentials}},
+version 1.0.0, 20 December 2026, manuscript and Lean formalization.
+
+\bibitem{SF26}
+A.~Silveti-Falls (project director),
+\href{https://github.com/tonysf/nonsmooth-nonoscillation/blob/8ce3e8f4bb77664fd532ed2e3227c8d28347f1b4/Nonoscillation.pdf}{\emph{Nonoscillation
+of subgradient trajectories in polynomially bounded o-minimal structures}},
+manuscript accompanying the
+\href{https://github.com/tonysf/nonsmooth-nonoscillation/tree/8ce3e8f4bb77664fd532ed2e3227c8d28347f1b4}{Lean
+formalization}, revision of 15 December 2026.
+
+\bibitem{Josz23}
+C.~Josz,
+\emph{Global convergence of the gradient method for functions definable
+in o-minimal structures},
+\href{https://arxiv.org/abs/2303.03534v1}{arXiv:2303.03534v1},
+6 March 2023.
+
+\bibitem{Wilkie}
+A.~J.~Wilkie,
+\href{https://www.numdam.org/item/AST_2009__326__131_0/}{O-minimal structures},
+\emph{Ast\'erisque} \textbf{326} (2009), Exp.~985, 131--142.
 
 \end{thebibliography}
 
