@@ -1,0 +1,352 @@
+{
+  "all": {
+    "foundation": [
+      "GradientDynamics.Basic",
+      "GradientDynamics.Hits"
+    ],
+    "local": [
+      3116,
+      177845
+    ],
+    "project": [
+      545,
+      462829
+    ],
+    "seconds": 11084.458
+  },
+  "auxiliary_entries": 7,
+  "catalogue_reference": "50472bd256176b8fb6675b81cccb9771a618931e",
+  "foundation": {
+    "GradientDynamics/Basic.lean": {
+      "lines": 90,
+      "obj": "1fe9e597dcae0438c739ae48565470f7a3e30763589628d13d231565867b78f5",
+      "source": "885247c0252893a3d3788cc95aa9f2d152cb6c9ef2fa44af0fe9f873dd905f4e"
+    },
+    "GradientDynamics/Hits.lean": {
+      "lines": 19,
+      "obj": "90bf9db8802976fcf5c3303afa7b0541cc2fb5a225f7481a99837d1f1d935a2e",
+      "source": "4f4c2803981d8a66b5f95629f084d17060c9bec84eceb5a3bb40ac1010627d87"
+    }
+  },
+  "identical_logs": 3102,
+  "identical_objects": 3102,
+  "input_digests": {
+    "cutoff": "0fbc33bc51f7821e680500fd8938ba9c9aaff46097c619e2c28667b1af75451a",
+    "local": "332794ca72ade02613816a517a5e5ba1ca2ba637342c162e6d96338e10ed7997",
+    "upstream": "8aee53cae699afc8ddab86f6854544475b7f2b529ee6a9032bd48af4d760e897"
+  },
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "native_rebuild_utc": {
+    "finish": "2026-12-20T11:07:40+00:00",
+    "start": "2026-12-20T08:02:49+00:00"
+  },
+  "primary_entries": 25,
+  "reports": 9164,
+  "scope": "Local rebuild of the earlier long development. Reused pinned dependencies. The 25 primary entries are listed in roots.tsv.",
+  "scope_declared_objects": {
+    "declarations_with_module": 16181,
+    "source_modules_excluding_foundations": 3258
+  },
+  "tiers": {
+    "主定理": {
+      "declarations": 13415,
+      "imports": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2389,
+          134387
+        ],
+        "project": [
+          484,
+          388193
+        ],
+        "seconds": 8506.907
+      },
+      "roots": 8,
+      "terms": {
+        "foundation": [
+          "GradientDynamics.Basic"
+        ],
+        "local": [
+          2135,
+          120293
+        ],
+        "project": [
+          131,
+          110768
+        ],
+        "seconds": 7604.561
+      }
+    },
+    "包含扩展": {
+      "declarations": 18619,
+      "imports": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2774,
+          156170
+        ],
+        "project": [
+          544,
+          462154
+        ],
+        "seconds": 9877.748
+      },
+      "roots": 32,
+      "terms": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2618,
+          146990
+        ],
+        "project": [
+          207,
+          181862
+        ],
+        "seconds": 9317.333
+      }
+    },
+    "单标量": {
+      "declarations": 14796,
+      "imports": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2575,
+          144279
+        ],
+        "project": [
+          484,
+          388193
+        ],
+        "seconds": 9170.374
+      },
+      "roots": 3,
+      "terms": {
+        "foundation": [
+          "GradientDynamics.Basic"
+        ],
+        "local": [
+          2376,
+          132557
+        ],
+        "project": [
+          135,
+          115963
+        ],
+        "seconds": 8459.263
+      }
+    },
+    "原范围合计": {
+      "declarations": 16181,
+      "imports": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2714,
+          153141
+        ],
+        "project": [
+          544,
+          462154
+        ],
+        "seconds": 9661.027
+      },
+      "roots": 25,
+      "terms": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2559,
+          143942
+        ],
+        "project": [
+          150,
+          127750
+        ],
+        "seconds": 9104.304
+      }
+    },
+    "可定义势": {
+      "declarations": 15293,
+      "imports": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2574,
+          145631
+        ],
+        "project": [
+          485,
+          389088
+        ],
+        "seconds": 9170.1
+      },
+      "roots": 4,
+      "terms": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2409,
+          135922
+        ],
+        "project": [
+          145,
+          126372
+        ],
+        "seconds": 8579.739
+      }
+    },
+    "实际误差": {
+      "declarations": 15102,
+      "imports": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2631,
+          147703
+        ],
+        "project": [
+          484,
+          388193
+        ],
+        "seconds": 9370.475
+      },
+      "roots": 10,
+      "terms": {
+        "foundation": [
+          "GradientDynamics.Basic"
+        ],
+        "local": [
+          2443,
+          136701
+        ],
+        "project": [
+          135,
+          115963
+        ],
+        "seconds": 8700.296
+      }
+    },
+    "弱路径": {
+      "declarations": 15067,
+      "imports": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2569,
+          144856
+        ],
+        "project": [
+          484,
+          388193
+        ],
+        "seconds": 9140.949
+      },
+      "roots": 5,
+      "terms": {
+        "foundation": [
+          "GradientDynamics.Basic"
+        ],
+        "local": [
+          2406,
+          135236
+        ],
+        "project": [
+          136,
+          116760
+        ],
+        "seconds": 8556.876
+      }
+    },
+    "旧接口": {
+      "declarations": 6307,
+      "imports": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2434,
+          136921
+        ],
+        "project": [
+          542,
+          460411
+        ],
+        "seconds": 8670.878
+      },
+      "roots": 4,
+      "terms": {
+        "foundation": [],
+        "local": [
+          265,
+          16204
+        ],
+        "project": [
+          176,
+          150203
+        ],
+        "seconds": 944.014
+      }
+    },
+    "普通梯度": {
+      "declarations": 12797,
+      "imports": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          2065,
+          117121
+        ],
+        "project": [
+          543,
+          460127
+        ],
+        "seconds": 7358.28
+      },
+      "roots": 3,
+      "terms": {
+        "foundation": [
+          "GradientDynamics.Basic",
+          "GradientDynamics.Hits"
+        ],
+        "local": [
+          1966,
+          111290
+        ],
+        "project": [
+          139,
+          112578
+        ],
+        "seconds": 7005.015
+      }
+    }
+  },
+  "unique": 9159
+}

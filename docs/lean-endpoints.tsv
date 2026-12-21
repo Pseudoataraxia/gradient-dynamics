@@ -1,0 +1,33 @@
+declaration	scope	transitive_axioms
+ShortProof.Mixed.Formula.Choice.global_reading	definable potential	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Formula.Course.closed_price	transfer	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Formula.Course.closed_variation	transfer	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Formula.Course.previous_value	transfer	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Formula.cofinal_pairs	transfer	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Formula.cofinal_samples	transfer	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Formula.cofinal_variations	transfer	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Formula.joint_minimum	transfer	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Formula.uniform_transfer	transfer, weak paths, definable potential	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Formula.visible_all	weak paths	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Ground.Rows.original_data	prescribed errors	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Selection.Report.budget_integral	prescribed errors	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Selection.cofinal_raw	prescribed errors	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Selection.cofinal_raw_samples	prescribed errors	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Selection.cofinal_reports	prescribed errors	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Selection.graph_convergence	prescribed errors	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Selection.graph_transfer	prescribed errors	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Selection.scalar_transfer	extension or compatibility	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Source.comparison_price	extension or compatibility	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Source.original_segment	prescribed errors	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.Source.original_weak	weak paths, prescribed errors	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.on_domains	weak paths	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.original_signals	prescribed errors, definable potential	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.original_signals_minimum	extension or compatibility	Classical.choice, Quot.sound, propext
+ShortProof.Mixed.with_observations	weak paths	Classical.choice, Quot.sound, propext
+ShortProof.Ordinary.all_five	gradient	Classical.choice, Quot.sound, propext
+ShortProof.Ordinary.descent_all	gradient, definable potential	Classical.choice, Quot.sound, propext
+ShortProof.Ordinary.indicators	gradient	Classical.choice, Quot.sound, propext
+ShortProof.Raw.application	extension or compatibility	Classical.choice, Quot.sound, propext
+ShortProof.Raw.given_application	extension or compatibility	Classical.choice, Quot.sound, propext
+ShortProof.WeakRead.application	extension or compatibility	Classical.choice, Quot.sound, propext
+ShortProof.WeakRead.arbitrary_to_single	extension or compatibility	Classical.choice, Quot.sound, propext
